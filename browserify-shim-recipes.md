@@ -16,6 +16,24 @@ All recipes below assume that you installed and registered browserify-shim with 
   }
 }
 ```
+
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Table of Contents**  *generated with [DocToc](http://doctoc.herokuapp.com/)*
+
+- [jquery bundled](#jquery-bundled)
+	- [`package.json`](#packagejson-1)
+	- [Use it in your code](#use-it-in-your-code)
+- [THREE as global](#three-as-global)
+	- [`package.json`](#packagejson-2)
+	- [`index.html`](#indexhtml)
+	- [Use it in your code](#use-it-in-your-code-1)
+- [Ember which depends on handlebars and jquery](#ember-which-depends-on-handlebars-and-jquery)
+	- [`package.json`](#packagejson-3)
+	- [Use it in your code](#use-it-in-your-code-2)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 ## jquery bundled
 
 **Note:** the latest jquery can be installed from npm and needs no shimming
