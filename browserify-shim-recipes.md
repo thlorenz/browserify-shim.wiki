@@ -46,7 +46,7 @@ All recipes below assume that you installed and registered browserify-shim with 
     "jquery": "./js/vendor/jquery.js"
   },
   "browserify-shim": {
-    "jquery": "$",
+    "jquery": "$"
   }
 }
 ```
