@@ -1,4 +1,4 @@
-# Examples of how to configure browserify-shim for certain libraries
+## Examples of how to configure browserify-shim for certain libraries
 
 ## Setup browserify-shim
 
