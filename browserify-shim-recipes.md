@@ -31,6 +31,10 @@ All recipes below assume that you installed and registered browserify-shim with 
 - [Ember which depends on handlebars and jquery](#ember-which-depends-on-handlebars-and-jquery)
 	- [`package.json`](#packagejson-3)
 	- [Use it in your code](#use-it-in-your-code-2)
+- [browserify-shim and external bundles](#browserify-shim-and-external-bundles)
+	- [`package.json`](#packagejson-4)
+	- [Use it in your code](#use-it-in-your-code-3)
+	- [Bundling] (#bundling)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
