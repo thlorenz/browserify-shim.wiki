@@ -116,3 +116,53 @@ var THREE = require('three');
 ```js
 var Ember = require('ember');
 ```
+
+
+## browserify-shim and external bundles
+
+### `package.json`
+
+```json
+{
+ "browser": {
+    "angular": "./vendor/angular/angular.js",
+    "angular-resource": "./vendor/angular-resource/angular-resource.js"
+},
+"browserify-shim": {
+    "angular": "angular",
+    "angular-resource": {
+      "exports": "angular.module('ngResource')",
+      "depends": [
+        "angular"
+      ]
+    }
+  }
+}
+```
+
+### Use it in your code
+
+```js
+module.exports = require('angular').module('app', [ require('angular-resource').name ]);
+```
+
+### Bundling
+
+**Note:** we need to set the alias in the expose field while bundling the libs, and use the alias when we bundle the app specific code.
+
+```js
+browserify()
+    .require(require.resolve('./vendor/angular/angular.js'), { expose: 'angular' })
+    .require(require.resolve('./vendor/angular-resource/angular-resource.js'), { expose: 'angular-resource' })
+    .bundle(function(err, libs) {
+        fs.writeFile('./dist/libs.js', libs);
+    });
+
+browserify()
+    .require(require.resolve('./app/main.js'))
+    .external('angular')
+    .external('angular-resource')
+    .bundle(function(err, main) {
+        fs.writeFile('./dist/main.js', main);
+    });
+```
