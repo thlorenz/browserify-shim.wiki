@@ -122,6 +122,59 @@ var Ember = require('ember');
 ```
 
 
+## Angular which depends on jQuery + Angular modules installation via NPM and Napa
+
+- The `napa` field is used to install package without a `package.json`
+- The `browser` field is used to indicate browserify where the file resides when the `main` field does not exist in the package `package.json`, or when the `package.json` does not exist
+- In the `browserify-shim` field, the packages export their name so that they can be directly required as a module dependency
+- `ui-router` does not need to be shimmed as it has a `main` field in its `package.json`, also it properly exports its name
+
+### `package.json`
+
+```json
+{
+  "dependencies": {
+    "angular-ui-router": "^0.2.10",
+    "jquery": "^2.1.1"
+  },
+  "napa": {
+    "angular": "angular/bower-angular#v1.2.23",
+    "angular-cookies": "angular/bower-angular-cookies#v1.2.23"
+  },
+  "devDependencies": {
+    "napa": "^0.4.1"
+  },
+  "browser": {
+    "angular": "./node_modules/angular/angular.js",
+    "angular-cookies": "./node_modules/angular-cookies/angular-cookies.js"
+  },
+  "browserify": {
+    "transform": ["browserify-shim"]
+  },
+  "browserify-shim": {
+    "angular": {
+      "depends": ["jquery:jQuery"]
+    },
+    "angular-cookies": {
+      "depends": ["angular"],
+      "exports": "angular.module('ngCookies').name"
+    }
+  }
+}
+```
+
+### `app.js`
+
+```javascript
+var angular = require('angular');
+
+angular.module('app', [
+  require('angular-cookies'),
+  require('angular-ui-router')
+]);
+```
+
+
 ## browserify-shim and external bundles
 
 ### `package.json`
