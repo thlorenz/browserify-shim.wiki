@@ -125,7 +125,7 @@ var Ember = require('ember');
 ## Angular which depends on jQuery + Angular modules installation via NPM and Napa
 
 - The `napa` field is used to install package without a `package.json`
-- The `browser` field is used to indicate browserify where the file resides when the `main` field does not exist in the package `package.json`, or when the `package.json` does not exist
+- The `browser` field is used to indicate browserify where the file resides when the `main` field does not exist in the package `package.json`, or when the `package.json` does not exist.  It is also used by Browserify-shim to specify npm modules without CJS support.  [See here for an example](https://github.com/thlorenz/browserify-shim#e-shim-a-non-cjs-npm-module)
 - In the `browserify-shim` field, the packages export their name so that they can be directly required as a module dependency
 - `ui-router` does not need to be shimmed as it has a `main` field in its `package.json`, also it properly exports its name
 
